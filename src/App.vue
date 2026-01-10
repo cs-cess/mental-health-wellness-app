@@ -1,11 +1,26 @@
-<script setup></script>
+<script setup>
+import { RouterView } from 'vue-router'
+import Navbar from './components/Navbar.vue'
+import Footer from './components/Footer.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="app-wrapper">
+    <Navbar />
+    
+    <main>
+      <RouterView />
+    </main>
+
+    <Footer />
+  </div>
 </template>
 
-<style scoped></style>
+<style>
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* This keeps the footer at the bottom */
+}
+main { flex: 1; }
+</style>
